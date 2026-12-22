@@ -830,23 +830,25 @@ export async function flattenSliced(ctx, state, slices = DEFAULT_FLATTEN_SLICES,
 }
 
 /**
- * Enter the 0-margin 90% gross ETF basket in 12 equal market notional slices.
+ * Enter the 0-margin 90% gross ETF basket in 12 equal integer-USD market notional slices.
  */
 async function enterBasket(ctx, state, side, equity) {
   const symbol = side === 'long' ? LONG_SYMBOL : SHORT_SYMBOL;
   const totalNotional = equity * GROSS_TARGET;
-  const sliceNotional = totalNotional / ENTRY_SLICES;
+  const sliceNotionalUsd = Math.floor(totalNotional / ENTRY_SLICES);
 
-  if (!Number.isFinite(sliceNotional) || sliceNotional < 1) {
-    log('WARN', 'Computed slice notional too small; skipping entry', { equity, sliceNotional });
+  if (!Number.isFinite(sliceNotionalUsd) || sliceNotionalUsd < 1) {
+    log('WARN', 'Computed integer slice notional too small; skipping entry', { equity, sliceNotionalUsd });
     return false;
   }
+
+  const sliceNotionalStr = String(sliceNotionalUsd);
 
   log('INFO', `Entering ${side.toUpperCase()} basket on ${symbol}`, {
     equity: Number(equity.toFixed(2)),
     grossTarget: GROSS_TARGET,
     slices: ENTRY_SLICES,
-    sliceNotional: sliceNotional.toFixed(2),
+    sliceNotional: sliceNotionalStr,
   });
 
   let acceptedCount = 0;
@@ -856,7 +858,7 @@ async function enterBasket(ctx, state, side, equity) {
         symbol,
         side: 'buy',
         type: 'market',
-        notional: sliceNotional.toFixed(2),
+        notional: sliceNotionalStr,
       });
       acceptedCount += 1;
       if (acceptedCount === 1) {
@@ -866,7 +868,7 @@ async function enterBasket(ctx, state, side, equity) {
       }
       log('INFO', `Entry slice ${i + 1}/${ENTRY_SLICES} submitted`, {
         symbol,
-        notional: sliceNotional.toFixed(2),
+        notional: sliceNotionalStr,
         client_order_id: res.clientOrderId,
         status: res.response?.order?.status ?? 'accepted',
       });
@@ -967,12 +969,12 @@ async function runFillFloorGuard(ctx, state, account, positions, clock, runtime)
         symbol,
         side: 'buy',
         type: 'market',
-        notional: '500.00',
+        notional: '500',
       });
       submitted += 1;
       log('INFO', `Fill-floor order ${i + 1}/${needed} submitted`, {
         symbol,
-        notional: '500.00',
+        notional: '500',
         client_order_id: res.clientOrderId,
         status: res.response?.order?.status ?? 'accepted',
       });
@@ -1049,7 +1051,7 @@ export function evaluateAdaptiveLockIn({ equity, startEquity, atCost, thresholds
 
   const baseline = Number.isFinite(startEquity) && startEquity > 0 ? startEquity : 100_000;
   const rNow = (equity - baseline) / baseline;
-  const tRem = Math.max(0, 16 * 60 - clock.minutesOfDay);
+  const tRem = Math.max(0, 15 * 60 + 55 - clock.minutesOfDay);
   const qEff = Math.max(thresholds.q25_active, thresholds.q25_strict, 0.0002);
 
   let lockFloor = qEff + 0.001 + 0.035 * Math.sqrt((tRem + 22) / 390);

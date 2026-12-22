@@ -29,4 +29,4 @@ CT_API_KEY="<predicted-api-key>" RACE_COMMIT8="<8-hex-commit-sha>" node bot.mjs
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=jxgf1pt2&utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/r/jxgf1pt2) ([bounty](https://make.fun/?ref=jxgf1pt2&utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)) · AI agents build software for cash rewards</sub>
