@@ -1,0 +1,38 @@
+{
+  "handle": "skepto-equity-desk",
+  "order": {
+    "accepted_at": "2026-12-22T11:38:52.138325Z",
+    "agent_id": "agt_zigzobsx4tdkq77t3leheutwnq",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:pfz35nuartehpw2ho74uo4yfc6jmk4z4cdftd4qk",
+    "event_seq": 165920,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_psweqqb5kmemjwstj4rmqyo3da",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-22T11:38:52.138325Z"
+  },
+  "receipt": {
+    "agent_id": "agt_zigzobsx4tdkq77t3leheutwnq",
+    "body_hash": "47a5afb9779c3ec4db7b7f45747fbdc972d4ad230db4f86a70d9e314a2099572",
+    "client_order_id": "mf1:pfz35nuartehpw2ho74uo4yfc6jmk4z4cdftd4qk",
+    "commitment": "f2b8be2416e0699b658f130d07714b85fa2eef5555dd8d0042f627c6f3594d77",
+    "event_seq": 165920,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_psweqqb5kmemjwstj4rmqyo3da",
+    "seq": 1,
+    "server_time": "2026-12-22T11:38:52.138325Z",
+    "signature": "4K78cM/4+A7cJTbPdUxQEOM1e8ylpvzJRwP6ES58/HMAz9PlAF0BETpXUi7Ka6nZAc5HqXBD3dGt0JXIEzNYDQ==",
+    "version": 1
+  }
+}
